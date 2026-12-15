@@ -1,0 +1,13 @@
+name: RealSeasons
+version: 3.2.0
+main: vn.realseasons.RealSeasonsPlugin
+api-version: "26.3"
+description: "Mùa theo ngày thật trong các vùng tự khai báo - đổi lá cây, mọc cây theo mùa."
+commands:
+  season:
+    description: "Quản lý mùa và vùng mùa"
+    usage: "/season help"
+permissions:
+  realseasons.admin:
+    description: "Tạo, sửa, xoá vùng mùa"
+    default: op

@@ -1,0 +1,81 @@
+# Múi giờ dùng để tính ngày thật
+timezone: Asia/Ho_Chi_Minh
+
+# Ngày bắt đầu mỗi mùa (tháng-ngày). Mùa kéo dài đến ngày bắt đầu mùa kế tiếp.
+seasons:
+  spring: "03-01"
+  summer: "06-01"
+  autumn: "09-01"
+  winter: "12-01"
+
+# ===== 1. Đổi lá cây (đổi block thật, chỉ lá tự nhiên, trả lại đúng loại lá cũ khi hết mùa) =====
+# Giá trị: tên block lá, hoặc KEEP để giữ nguyên.
+# Các loại hợp lệ: OAK_LEAVES SPRUCE_LEAVES BIRCH_LEAVES JUNGLE_LEAVES ACACIA_LEAVES DARK_OAK_LEAVES
+#                  MANGROVE_LEAVES CHERRY_LEAVES PALE_OAK_LEAVES AZALEA_LEAVES FLOWERING_AZALEA_LEAVES
+# Lưu ý: Minecraft không có block lá màu cam/đỏ, nên mùa thu mặc định giữ nguyên lá (chỉ có hạt lá rơi).
+leaves:
+  enabled: true
+  run-interval-ticks: 100   # bao lâu quét 1 lần (tick)
+  chunks-per-run: 2         # mỗi lần xử lý tối đa bao nhiêu chunk (càng nhỏ càng từ từ, càng nhẹ)
+  spring: CHERRY_LEAVES
+  summer: KEEP
+  autumn: KEEP
+  winter: PALE_OAK_LEAVES
+
+# ===== 2. Mọc cây theo mùa (đặt cây con thật, lớn theo cơ chế vanilla) =====
+# Giá trị: tên cây con (CHERRY_SAPLING, SPRUCE_SAPLING, OAK_SAPLING, ...) hoặc NONE.
+saplings:
+  enabled: true
+  interval-ticks: 200          # bao lâu thử mọc thêm 1 lần
+  attempts-per-run: 3          # số lần thử mỗi vùng mỗi lần
+  max-per-zone: 30             # số cây theo mùa tối đa trong mỗi vùng
+  # --- Thời gian cây con lớn thành cây ---
+  control-growth: true         # true: plugin quyết định thời gian lớn (theo 2 dòng dưới). false: lớn theo vanilla
+  growth-minutes-min: 20       # sớm nhất sau bao nhiêu phút kể từ lúc cây con xuất hiện
+  growth-minutes-max: 60       # muộn nhất (mỗi cây chọn ngẫu nhiên trong khoảng này)
+  # Chỉnh riêng từng vùng bằng /season zone growth <tên> <phút> [phút tối đa]
+  min-spacing: 4               # cây con chỉ mọc nếu quanh nó (bán kính này) không có block cứng nào
+  remove-at-season-end: true   # hết mùa thì cây/cây con của mùa đó biến mất dần. false = giữ lại vĩnh viễn
+  removal-blocks-per-run: 150  # mỗi lần gỡ tối đa bao nhiêu block cây
+  spring: CHERRY_SAPLING
+  summer: NONE
+  autumn: NONE
+  winter: SPRUCE_SAPLING
+
+# ===== 2b. Mùa đông: tuyết phủ mặt đất và băng mặt nước (block thật, trả lại khi hết mùa đông) =====
+winter-cover:
+  enabled: true
+  run-interval-ticks: 100   # bao lâu quét 1 lần
+  chunks-per-run: 3         # mỗi lần xử lý tối đa bao nhiêu chunk
+  snow:
+    enabled: true
+    max-layers: 2           # số lớp tuyết tối đa (1-8), độ dày thay đổi mượt theo vùng
+    on-leaves: true         # tuyết đọng trên tán lá (lớp mỏng ở mặt trên cùng của cây)
+    on-leaves-percent: 80   # tỉ lệ tán lá có tuyết (xấp xỉ)
+  ice:
+    enabled: true
+    percent: 50             # tỉ lệ mặt nước đóng băng (xấp xỉ), phần còn lại là mảng nước không đóng băng
+
+# ===== Gậy chọn vùng: vật phẩm riêng có thẻ ẩn, không đụng xẻng vàng/gậy gỗ của plugin claim =====
+wand:
+  material: BLAZE_ROD
+
+# ===== 2c. Tuyết rơi trong vùng mùa đông =====
+# Minecraft không cho tuyết rơi thật ở biome ấm (chỉ có mưa), nên plugin dùng hạt tuyết dày hơn.
+# Lúc server có mưa (hasStorm) thì tuyết rơi dày, lúc trời quang thì rơi nhẹ.
+snowfall:
+  enabled: true
+  hide-rain: true        # trong vùng mùa đông người chơi không thấy hạt mưa/nghe tiếng mưa, chỉ thấy tuyết
+  density-clear: 10      # số hạt tuyết mỗi lần cập nhật khi trời quang
+  density-storm: 35      # khi server đang mưa
+
+# ===== 3. Hạt hiệu ứng (chỉ người chơi trong vùng thấy) =====
+particles:
+  enabled: true
+update-interval-ticks: 5
+radius: 14
+height: 9
+density: 8
+
+# Thông báo trên action bar khi vào/ra vùng
+announce-enter: true
